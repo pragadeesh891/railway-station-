@@ -19,7 +19,7 @@ const Index = () => {
             <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm">
               <Train className="w-10 h-10 text-primary-foreground" />
             </div>
-            <span className="font-heading font-bold text-3xl text-primary-foreground">RailBook</span>
+            <span className="font-heading font-bold text-3xl text-primary-foreground">Saveetha Railway Station</span>
           </div>
           
           <h1 className="font-heading text-4xl md:text-6xl font-bold text-primary-foreground mb-6 max-w-3xl mx-auto leading-tight">

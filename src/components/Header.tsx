@@ -44,7 +44,7 @@ const Header = () => {
             <Train className="w-5 h-5 text-primary-foreground" />
           </div>
           <span className="font-heading font-bold text-xl hidden sm:inline">
-            RailBook
+            Saveetha Railway Station
           </span>
         </Link>
 

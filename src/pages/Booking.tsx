@@ -18,6 +18,8 @@ import SeatSelector from '@/components/SeatSelector';
 import CrowdIndicator from '@/components/CrowdIndicator';
 import ComfortScore from '@/components/ComfortScore';
 import RecommendationTag from '@/components/RecommendationTag';
+import CrowdPrediction from '@/components/CrowdPrediction';
+import HealthMonitoring from '@/components/HealthMonitoring';
 import { Train as TrainType, Passenger, classTypeNames, ClassType } from '@/types/railway';
 import { generateSeatLayout } from '@/data/mockData';
 import { calculateCrowdInfo } from '@/utils/crowdCalculator';
@@ -78,6 +80,23 @@ const Booking = () => {
   const calculateTotalFare = () => {
     if (!selectedClass) return 0;
     return selectedClass.fare * passengers.length;
+  };
+
+  const calculateJourneyDuration = (departureTime: string, arrivalTime: string): number => {
+    // Convert time strings to minutes since midnight
+    const [depHour, depMin] = departureTime.split(':').map(Number);
+    const [arrHour, arrMin] = arrivalTime.split(':').map(Number);
+    
+    let depMinutes = depHour * 60 + depMin;
+    let arrMinutes = arrHour * 60 + arrMin;
+    
+    // Handle overnight journeys
+    if (arrMinutes < depMinutes) {
+      arrMinutes = arrMinutes + 24 * 60; // Add 24 hours in minutes
+    }
+    
+    // Return duration in hours
+    return (arrMinutes - depMinutes) / 60;
   };
 
   const validatePassengers = () => {
@@ -210,6 +229,31 @@ const Booking = () => {
                 passengers={passengers}
                 onUpdate={setPassengers}
                 maxPassengers={6}
+              />
+            </div>
+
+            {/* AI-Powered Crowd Prediction */}
+            <div className="bg-card rounded-xl border p-4 md:p-6">
+              <CrowdPrediction
+                trainId={train.id}
+                journeyDate={journeyDate}
+                fromCity={train.from.city}
+                toCity={train.to.city}
+                onSelectCoach={(coachNumber) => {
+                  // Logic to select seats in the recommended coach
+                  toast.info(`Coach ${coachNumber} selected for optimal comfort`);
+                }}
+              />
+            </div>
+
+            {/* Health & Wellness Monitoring */}
+            <div className="bg-card rounded-xl border p-4 md:p-6">
+              <HealthMonitoring
+                userId="current-user-id"
+                journeyDuration={calculateJourneyDuration(train.departureTime, train.arrivalTime)}
+                onHealthAlert={(alert) => {
+                  toast.warning(alert);
+                }}
               />
             </div>
 

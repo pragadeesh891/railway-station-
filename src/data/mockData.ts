@@ -19,6 +19,7 @@ export const stations: Station[] = [
   { code: 'PNBE', name: 'Patna Junction', city: 'Patna' },
   { code: 'AGC', name: 'Agra Cantt', city: 'Agra' },
   { code: 'BPL', name: 'Bhopal Junction', city: 'Bhopal' },
+  { code: 'SRS', name: 'Saveetha Railway Station', city: 'Saveetha' },
 ];
 
 // Generate mock trains based on search
